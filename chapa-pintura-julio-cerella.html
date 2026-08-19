@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chapa y Pintura Julio Cerella — Chivilcoy</title>
+<meta name="description" content="Chapa y pintura en Chivilcoy. Pedí tu presupuesto por WhatsApp, sin vueltas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grafito:#1c1e21;
+    --grafito-2:#26292d;
+    --acero:#565b62;
+    --acero-claro:#8b9098;
+    --masking:#f2b400;
+    --masking-2:#d9a000;
+    --oxido:#c1440e;
+    --hueso:#f4f2ea;
+    --hueso-2:#e8e4d8;
+    --whatsapp:#25d366;
+    --whatsapp-dark:#1da851;
+    --radius:14px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{
+    scroll-behavior:smooth;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+    scroll-padding-top:76px;
+  }
+  body{
+    margin:0;
+    background:var(--hueso);
+    color:var(--grafito);
+    font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    overflow-x:hidden;
+    overscroll-behavior-y:none;
+  }
+  /* Touch: evita el delay de 300ms y el doble-tap-zoom accidental en elementos interactivos */
+  a,button,input,select,textarea,.faq-q,.form-submit{
+    touch-action:manipulation;
+  }
+  button,.btn,.faq-q{
+    -webkit-touch-callout:none;
+    -webkit-user-select:none;
+    user-select:none;
+  }
+  h1,h2,h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin:0;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+  .edit-flag{
+    display:inline-block;
+    background:var(--oxido);
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.03em;
+    padding:2px 7px;
+    border-radius:4px;
+    vertical-align:middle;
+    margin-left:6px;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background:
+      radial-gradient(circle at 18px 18px, rgba(255,255,255,0.09) 3px, transparent 3.5px),
+      radial-gradient(circle at calc(100% - 18px) 18px, rgba(255,255,255,0.09) 3px, transparent 3.5px),
+      radial-gradient(circle at 18px calc(100% - 18px), rgba(255,255,255,0.09) 3px, transparent 3.5px),
+      radial-gradient(circle at calc(100% - 18px) calc(100% - 18px), rgba(255,255,255,0.09) 3px, transparent 3.5px),
+      repeating-linear-gradient(115deg, #202226 0px, #202226 2px, #1c1e21 2px, #1c1e21 34px),
+      linear-gradient(160deg,#232629,#17181a);
+    color:var(--hueso);
+    padding:54px 0 40px;
+    position:relative;
+    border-bottom:6px solid var(--masking);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--masking);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--whatsapp);box-shadow:0 0 0 3px rgba(37,211,102,0.25);}
+  .hero h1{
+    font-size:clamp(34px,7vw,54px);
+    line-height:1.03;
+    color:#fff;
+  }
+  .hero h1 span{color:var(--masking);}
+  .hero .subt{
+    margin-top:16px;
+    font-size:17px;
+    max-width:46ch;
+    color:var(--hueso-2);
+  }
+  .hero-ctas{
+    margin-top:28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .hero-ctas .btn{flex:1 1 220px;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-family:'Work Sans',sans-serif;
+    font-weight:700;
+    font-size:16px;
+    padding:15px 22px;
+    min-height:50px;
+    border-radius:10px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--whatsapp-dark) !important;}
+  .btn-wa{
+    background:var(--whatsapp);
+    color:#0d1f14;
+    box-shadow:0 6px 0 var(--whatsapp-dark);
+  }
+  .btn-outline{
+    background:transparent;
+    color:var(--hueso);
+    border:2px solid var(--acero);
+  }
+  .btn-outline:active{border-color:var(--hueso);background:rgba(255,255,255,0.06);}
+  /* :hover solo para dispositivos que realmente tienen mouse (evita el "hover pegado" al tocar en celular) */
+  @media (hover:hover) and (pointer:fine){
+    .btn-wa:hover{box-shadow:0 4px 0 var(--whatsapp-dark);transform:translateY(2px);}
+    .btn-outline:hover{border-color:var(--hueso);}
+  }
+  .wa-icon{width:20px;height:20px;flex:none;}
+
+  /* stat / ticket strip */
+  .ticket-strip{
+    background:var(--grafito-2);
+    border-top:1px solid #34373c;
+  }
+  .ticket-strip .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    padding:0;
+  }
+  .ticket-item{
+    flex:1 1 220px;
+    padding:16px 20px;
+    border-right:1px dashed #40444a;
+    font-family:'JetBrains Mono',monospace;
+    color:var(--hueso-2);
+    font-size:13px;
+  }
+  .ticket-item:last-child{border-right:none;}
+  .ticket-item b{
+    display:block;
+    color:var(--masking);
+    font-size:18px;
+    font-family:'Oswald',sans-serif;
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0;}
+  .sec-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--oxido);
+    margin-bottom:8px;
+  }
+  section h2{
+    font-size:clamp(26px,4vw,36px);
+    margin-bottom:10px;
+  }
+  .sec-desc{
+    max-width:60ch;
+    color:var(--acero);
+    font-size:16px;
+    margin-bottom:36px;
+  }
+
+  /* ---------- ANTES / DESPUES ---------- */
+  .transform{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid #ddd6c4;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:260px;
+  }
+  .t-panel{
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    padding:20px;
+  }
+  .t-antes{
+    background:
+      repeating-linear-gradient(35deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 9px),
+      repeating-linear-gradient(-15deg, rgba(0,0,0,0.10) 0px, rgba(0,0,0,0.10) 2px, transparent 2px, transparent 16px),
+      linear-gradient(160deg,#8a8378,#6b655c);
+  }
+  .t-despues{
+    background:linear-gradient(155deg,#3a4a52,#1c2529);
+  }
+  .t-despues::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.16) 45%, transparent 60%);
+  }
+  .t-badge{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:#fff;
+    background:rgba(0,0,0,0.35);
+    padding:6px 12px;
+    border-radius:6px;
+    z-index:2;
+  }
+  .t-tape{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:50%;
+    width:46px;
+    transform:translateX(-50%) skewX(-8deg);
+    background:repeating-linear-gradient(45deg, var(--masking) 0 10px, var(--masking-2) 10px 20px);
+    box-shadow:0 0 0 4px rgba(255,255,255,0.5);
+    z-index:3;
+  }
+
+  /* ---------- SERVICIOS ---------- */
+  .service-list{
+    list-style:none;
+    margin:0;padding:0;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+  .service-item{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    background:#fff;
+    border:1px solid #e6e1d3;
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .check{
+    flex:none;
+    width:24px;height:24px;
+    border-radius:5px;
+    border:2px solid var(--oxido);
+    display:flex;align-items:center;justify-content:center;
+    margin-top:2px;
+  }
+  .check svg{width:14px;height:14px;}
+  .service-item h3{
+    font-size:16px;
+    text-transform:none;
+    font-family:'Work Sans',sans-serif;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .service-item p{margin:0;color:var(--acero);font-size:14px;}
+
+  /* ---------- PASOS ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .step{position:relative;padding-top:6px;}
+  .step .num{
+    font-family:'Oswald',sans-serif;
+    font-size:44px;
+    color:var(--hueso-2);
+    -webkit-text-stroke:2px var(--acero);
+    color:transparent;
+    line-height:1;
+  }
+  .step h3{
+    font-size:18px;
+    font-family:'Work Sans',sans-serif;
+    text-transform:none;
+    font-weight:700;
+    margin:10px 0 6px;
+  }
+  .step p{margin:0;color:var(--acero);font-size:14.5px;}
+
+  /* ---------- FORM ---------- */
+  .quote-box{
+    background:var(--grafito);
+    border-radius:16px;
+    padding:34px;
+    color:var(--hueso);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+    align-items:start;
+  }
+  .quote-box .intro .sec-label{color:var(--masking);}
+  .quote-box h2{color:#fff;}
+  .quote-box .sec-desc{color:var(--hueso-2);}
+  .tip{
+    margin-top:20px;
+    background:rgba(242,180,0,0.12);
+    border:1px solid rgba(242,180,0,0.4);
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:13.5px;
+    color:var(--hueso-2);
+  }
+  .tip b{color:var(--masking);}
+  form{display:flex;flex-direction:column;gap:14px;}
+  label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--acero-claro);
+    display:block;
+    margin-bottom:6px;
+  }
+  input,select,textarea{
+    width:100%;
+    background:var(--grafito-2);
+    border:1px solid #40444a;
+    color:#fff;
+    padding:14px;
+    border-radius:8px;
+    font-family:'Work Sans',sans-serif;
+    font-size:16px; /* clave: <16px hace zoom automático en iOS al tocar el campo */
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:2px solid var(--masking);
+    outline-offset:1px;
+  }
+  textarea{resize:vertical;min-height:80px;}
+  .form-submit{
+    margin-top:6px;
+    background:var(--whatsapp);
+    color:#0d1f14;
+    border:none;
+    padding:16px 20px;
+    min-height:52px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    cursor:pointer;
+    box-shadow:0 6px 0 var(--whatsapp-dark);
+    -webkit-touch-callout:none;
+    user-select:none;
+  }
+  .form-submit:active{transform:translateY(2px);box-shadow:0 4px 0 var(--whatsapp-dark);}
+  .form-submit[disabled]{opacity:.7;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{
+    border-bottom:1px solid #e6e1d3;
+  }
+  .faq-q{
+    width:100%;
+    min-height:52px;
+    text-align:left;
+    background:none;
+    border:none;
+    padding:18px 6px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    cursor:pointer;
+    font-family:'Work Sans',sans-serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--grafito);
+  }
+  .faq-q:active{background:rgba(0,0,0,0.03);}
+  .faq-q .plus{
+    flex:none;
+    font-family:'JetBrains Mono',monospace;
+    font-size:20px;
+    color:var(--oxido);
+    transition:transform .2s ease;
+  }
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+    color:var(--acero);
+    font-size:14.5px;
+  }
+  .faq-a-in{padding:0 6px 18px;}
+  /* el máximo real se fija por JS (scrollHeight) para que ninguna respuesta quede cortada en pantallas chicas */
+  .faq-item.open .faq-a{max-height:400px;}
+
+  /* ---------- UBICACION / FOOTER ---------- */
+  footer{
+    background:var(--grafito);
+    color:var(--hueso-2);
+    padding:50px 0 100px;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+  }
+  .foot-grid h2{color:#fff;font-size:24px;}
+  .foot-line{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin-bottom:14px;
+    font-size:14.5px;
+  }
+  .foot-line svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--masking);}
+  .map-box{
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #3a3d42;
+    min-height:220px;
+    background:repeating-linear-gradient(45deg,#26292d,#26292d 10px,#232629 10px,#232629 20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--acero-claro);
+  }
+  .map-box iframe{position:relative;z-index:1;}
+  /* En touch, el mapa arranca "bloqueado" para no atrapar el scroll de la página con el dedo */
+  .map-overlay{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:rgba(28,30,33,0.28);
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    text-align:center;
+    padding:16px;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .map-overlay span{
+    background:rgba(0,0,0,0.55);
+    padding:8px 14px;
+    border-radius:8px;
+  }
+  .map-box.locked .map-overlay{display:flex;}
+  @media (pointer:coarse){
+    .map-box.locked .map-overlay{display:flex;}
+  }
+
+  /* sticky mobile bar */
+  .sticky-bar{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    background:var(--grafito);
+    border-top:3px solid var(--masking);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    z-index:50;
+    box-shadow:0 -4px 14px rgba(0,0,0,0.25);
+  }
+  .sticky-bar .who{color:#fff;font-size:13px;min-width:0;}
+  .sticky-bar .who b{
+    display:block;
+    font-family:'Oswald',sans-serif;
+    font-size:15px;
+    color:var(--masking);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .sticky-bar .btn-wa{padding:12px 18px;min-height:46px;font-size:14px;flex:none;box-shadow:0 4px 0 var(--whatsapp-dark);}
+
+  @media (max-width:780px){
+    section{padding:48px 0;}
+    .wrap{padding:0 18px;}
+    header.hero{padding:44px 0 32px;}
+    .service-list{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;gap:26px;}
+    .quote-box{grid-template-columns:1fr;padding:22px;gap:28px;}
+    .foot-grid{grid-template-columns:1fr;}
+    .ticket-item{border-right:none;border-bottom:1px dashed #40444a;}
+    .transform{min-height:200px;}
+    .sticky-bar{display:flex;}
+    body{padding-bottom:calc(70px + env(safe-area-inset-bottom));}
+  }
+
+  @media (max-width:420px){
+    .wrap{padding:0 16px;}
+    .hero h1{font-size:clamp(30px,9vw,40px);}
+    .hero-ctas .btn{flex:1 1 100%;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"> Chivilcoy · Atención por WhatsApp</div>
+    <h1>Chapa y pintura<br><span>Julio Cerella</span></h1>
+    <p class="subt">Arreglamos golpes y pintura de tu auto. Mandanos fotos por WhatsApp y te decimos qué necesita, sin que tengas que acercarte primero.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-wa" href="https://wa.me/5492346536026?text=Hola!%20Vi%20el%20taller%20en%20Google%20Maps%20y%20quiero%20pedir%20un%20presupuesto." target="_blank" rel="noopener">
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.14h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.25-8.22 2.2 0 4.27.86 5.83 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.53-3.69 8.22-8.24 8.22Z"/></svg>
+        Pedir presupuesto por WhatsApp
+      </a>
+      <a class="btn btn-outline" href="#servicios">Ver qué reparamos</a>
+    </div>
+  </div>
+
+  <div class="ticket-strip">
+    <div class="wrap">
+      <div class="ticket-item"><b>3.000+</b>visitas en la ficha de Google Maps</div>
+      <div class="ticket-item"><b>Miguel Calderón 506</b> — Chivilcoy, Buenos Aires</div>
+      <div class="ticket-item"><b>Respuesta directa</b>presupuesto por WhatsApp, sin intermediarios</div>
+    </div>
+  </div>
+</header>
+
+<section id="transformacion">
+  <div class="wrap">
+    <div class="sec-label">El trabajo</div>
+    <h2>Así queda tu auto</h2>
+    <p class="sec-desc">Reemplazá este panel por 2 o 3 fotos reales de trabajos ya hechos (antes y después). Es lo primero que un cliente que llega desde Maps quiere ver antes de escribir.</p>
+    <div class="transform">
+      <div class="t-panel t-antes"><span class="t-badge">ANTES</span></div>
+      <div class="t-tape"></div>
+      <div class="t-panel t-despues"><span class="t-badge">DESPUÉS</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-label">Servicios</div>
+    <h2>Qué reparamos</h2>
+        <ul class="service-list">
+      <li class="service-item">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="var(--oxido)" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <div><h3>Choques y abolladuras</h3><p>Sacabollos y enderezado de chapa por golpes de tránsito o estacionamiento.</p></div>
+      </li>
+      <li class="service-item">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="var(--oxido)" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <div><h3>Pintura completa o parcial</h3><p>Pintura de un paragolpes, un panel puntual o el auto entero, con igualación de color.</p></div>
+      </li>
+      <li class="service-item">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="var(--oxido)" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <div><h3>Retoques y rayones</h3><p>Reparación de rayones profundos y retoques puntuales sin repintar todo el panel.</p></div>
+      </li>
+      <li class="service-item">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="var(--oxido)" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <div><h3>Paragolpes y plásticos</h3><p>Reparación o cambio de paragolpes, ópticas y molduras rotas.</p></div>
+      </li>
+      <li class="service-item">
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="var(--oxido)" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>
+        <div><h3>Trabajos con aseguradora</h3><p>Presupuesto para gestionar el arreglo a través de tu seguro. <span class="edit-flag">CONFIRMAR</span></p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="pasos" style="background:var(--hueso-2);">
+  <div class="wrap">
+    <div class="sec-label">Cómo funciona</div>
+    <h2>3 pasos hasta tu turno</h2>
+    <p class="sec-desc">Nada de formularios largos ni de acercarte a ciegas. Todo se resuelve por chat antes de mover el auto.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Mandás 2-3 fotos</h3>
+        <p>Fotos del daño con buena luz, desde cerca y desde un poco más lejos, por WhatsApp.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Te llega un valor estimado</h3>
+        <p>Con eso alcanza para darte un rango de precio y de tiempo. El valor final se confirma viendo el auto en persona.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Coordinás el turno</h3>
+        <p>Definimos día y horario para dejar el auto en el taller, según la carga de trabajo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="presupuesto">
+  <div class="wrap">
+    <div class="quote-box">
+      <div class="intro">
+        <div class="sec-label">Presupuesto</div>
+        <h2>Contanos qué pasó</h2>
+        <p class="sec-desc">Completá esto y se arma automáticamente el mensaje de WhatsApp, para no tener que escribir todo de cero.</p>
+        <div class="tip"><b>Tip:</b> si podés, sacá las fotos del daño antes de escribir y adjuntalas en el mismo chat de WhatsApp después de enviar este mensaje.</div>
+      </div>
+      <form id="quoteForm">
+        <div>
+          <label for="vehiculo">Marca y modelo del auto</label>
+          <input type="text" id="vehiculo" placeholder="Ej: Volkswagen Gol Trend 2015" required>
+        </div>
+        <div>
+          <label for="tipo">Tipo de trabajo</label>
+          <select id="tipo">
+            <option>Choque o abolladura</option>
+            <option>Pintura completa</option>
+            <option>Pintura parcial / retoque</option>
+            <option>Paragolpes o plástico roto</option>
+            <option>No estoy seguro, quiero consultar</option>
+          </select>
+        </div>
+        <div>
+          <label for="detalle">Contanos más (opcional)</label>
+          <textarea id="detalle" placeholder="Ej: golpe en la puerta trasera derecha, tiene abolladura y se levantó la pintura"></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.14h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.53 3.69-8.22 8.25-8.22 2.2 0 4.27.86 5.83 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.53-3.69 8.22-8.24 8.22Z"/></svg>
+          Enviar por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--hueso-2);">
+  <div class="wrap">
+    <div class="sec-label">Antes de escribir</div>
+    <h2>Preguntas frecuentes</h2>
+    <div id="faqList">
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Tengo que llevar el auto para saber el precio?</span><span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-in">No. Mandanos fotos por WhatsApp y te damos un valor estimado. El presupuesto se confirma cuando vemos el auto en el taller.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Cuánto tarda un arreglo?</span><span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-in">Depende del daño: un retoque puede resolverse en el día, un choque grande o una pintura completa lleva más. Te decimos el plazo estimado apenas vemos las fotos.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Trabajan con seguros?</span><span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-in">Sí, hacemos presupuestos para gestionar el arreglo con tu aseguradora. Contanos con cuál trabajás cuando escribas. <span class="edit-flag">CONFIRMAR CON JULIO</span></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Cuál es el horario de atención?</span><span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-in">Lunes a viernes de 08:00 a 19:00.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Dónde queda el taller?</span><span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-in">Dirección exacta más abajo, con el link a Google Maps para llegar sin vueltas. <span class="edit-flag">COMPLETAR DIRECCIÓN</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="ubicacion">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Chapa y Pintura<br>Julio Cerella</h2>
+        <div style="margin-top:22px;">
+          <div class="foot-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Miguel calderon 506 — Chivilcoy, Buenos Aires</span>
+          </div>
+          <div class="foot-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <span>Lunes a viernes, 08:00–19:00</span>
+          </div>
+          <div class="foot-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.78.6 2.63a2 2 0 0 1-.45 2.11L8.09 9.63a16 16 0 0 0 6 6l1.17-1.17a2 2 0 0 1 2.11-.45c.85.28 1.73.48 2.63.6A2 2 0 0 1 22 16.92Z"/></svg>
+            <span class="mono">2346 53-6026</span>
+          </div>
+          <a class="btn btn-wa" style="margin-top:20px;" href="https://wa.me/5492346536026?text=Hola!%20Vi%20el%20taller%20en%20Google%20Maps%20y%20quiero%20pedir%20un%20presupuesto." target="_blank" rel="noopener">
+            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Z"/></svg>
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="map-box" id="mapBox">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13037.368978339902!2d-60.01438485!3d-34.9033381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bea5004ed6332f%3A0x56bede2d24d3bb27!2sChapista%20Julio%20Cerella!5e1!3m2!1sen!2sar!4v1787158462900!5m2!1sen!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="map-overlay" id="mapOverlay"><span>Tocá para mover el mapa</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <div class="who">Chapa y Pintura<b>Julio Cerella</b></div>
+  <a class="btn btn-wa" href="https://wa.me/5492346536026?text=Hola!%20Vi%20el%20taller%20en%20Google%20Maps%20y%20quiero%20pedir%20un%20presupuesto." target="_blank" rel="noopener">
+    <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+  // FAQ accordion — el alto máximo se calcula por JS (scrollHeight real) para que
+  // ninguna respuesta quede cortada en pantallas chicas o con letra grande
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.setAttribute('aria-expanded', 'false');
+    q.addEventListener('click', function(){
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = '';
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if(!wasOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  // Si la ventana cambia de tamaño (rotar el celular) con una FAQ abierta, recalcular el alto
+  window.addEventListener('resize', function(){
+    var openItem = document.querySelector('.faq-item.open');
+    if(openItem){
+      var a = openItem.querySelector('.faq-a');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+
+  // Mapa: en pantallas táctiles arranca "bloqueado" para que arrastrar el dedo
+  // para hacer scroll de la página no quede atrapado dentro del mapa.
+  // Con mouse (hover:hover) funciona directo, sin overlay.
+  var mapBox = document.getElementById('mapBox');
+  var mapOverlay = document.getElementById('mapOverlay');
+  var isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  if(mapBox && isCoarsePointer){
+    mapBox.classList.add('locked');
+    mapOverlay.addEventListener('click', function(){
+      mapBox.classList.remove('locked');
+    }, { once:true });
+  }
+
+  // Quote form -> WhatsApp deep link
+  var quoteForm = document.getElementById('quoteForm');
+  var submitBtn = quoteForm.querySelector('.form-submit');
+  var submitting = false;
+  quoteForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    // evita que un doble-toque accidental abra WhatsApp dos veces
+    if(submitting) return;
+    submitting = true;
+    submitBtn.setAttribute('disabled', 'true');
+
+    var vehiculo = document.getElementById('vehiculo').value.trim();
+    var tipo = document.getElementById('tipo').value;
+    var detalle = document.getElementById('detalle').value.trim();
+
+    var msg = "Hola! Quiero pedir un presupuesto.\n";
+    msg += "🚗 Vehículo: " + (vehiculo || "-") + "\n";
+    msg += "🔧 Tipo de trabajo: " + tipo + "\n";
+    if(detalle){ msg += "📝 Detalle: " + detalle + "\n"; }
+    msg += "\nVi el taller en Google Maps.";
+
+    var url = "https://wa.me/5492346536026?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank");
+
+    setTimeout(function(){
+      submitting = false;
+      submitBtn.removeAttribute('disabled');
+    }, 1200);
+  });
+</script>
+
+</body>
+</html>
